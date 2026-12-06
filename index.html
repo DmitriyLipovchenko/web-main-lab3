@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товарів — Лабораторна робота №3</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/blocks/header.css">
+  <link rel="stylesheet" href="css/blocks/sidebar.css">
+  <link rel="stylesheet" href="css/blocks/main.css">
+  <link rel="stylesheet" href="css/blocks/footer.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/render.js" defer></script>
+  <script src="js/events.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page_header">
+      <div class="header">
+        <a class="header_logo" href="#">TechShop</a>
+
+        <nav class="nav" aria-label="Головна навігація">
+          <ul class="nav_list">
+            <li class="nav_item">
+              <a class="nav_link nav_link--active" href="#catalog">Каталог</a>
+            </li>
+            <li class="nav_item">
+              <a class="nav_link" href="tasks.html">Задачі</a>
+            </li>
+            <li class="nav_item">
+              <a class="nav_link" href="strict.html">Strict Mode</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header_actions">
+          <button class="action-btn" id="clearStorageBtn" type="button">Очистити сховище</button>
+          <a class="action-btn action-btn--accent" href="#addProductSection">+ Додати товар</a>
+        </div>
+      </div>
+    </header>
+
+    <aside class="page_sidebar" aria-label="Фільтри та додавання товарів">
+      <section class="filters">
+        <h2 class="filters_title">Фільтри каталогу</h2>
+
+        <form class="filters_form" id="filtersForm">
+          <div class="filters_group">
+            <label class="filters_label" for="searchInput">Пошук за назвою</label>
+            <input class="filters_input" id="searchInput" name="search" type="search" placeholder="Наприклад, клавіатура...">
+          </div>
+
+          <div class="filters_group">
+            <label class="filters_label" for="sortSelect">Упорядкування</label>
+            <select class="filters_select" id="sortSelect" name="sort">
+              <option value="default">За замовчуванням</option>
+              <option value="title-asc">Назва: А → Я</option>
+              <option value="price-asc">Ціна: від дешевих</option>
+              <option value="price-desc">Ціна: від дорогих</option>
+            </select>
+          </div>
+
+          <fieldset class="filters_group">
+            <legend class="filters_label">Категорія</legend>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="category" value="audio" checked>
+              <span class="filters_text">Аудіотехніка</span>
+            </label>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="category" value="monitors" checked>
+              <span class="filters_text">Монітори</span>
+            </label>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="category" value="peripherals" checked>
+              <span class="filters_text">Периферія</span>
+            </label>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="category" value="accessories" checked>
+              <span class="filters_text">Аксесуари</span>
+            </label>
+          </fieldset>
+
+          <fieldset class="filters_group">
+            <legend class="filters_label">Статус позиції</legend>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="stock" value="available" checked>
+              <span class="filters_text">В наявності</span>
+            </label>
+            <label class="filters_option">
+              <input class="filters_checkbox" type="checkbox" name="stock" value="discount" checked>
+              <span class="filters_text">Зі знижкою</span>
+            </label>
+          </fieldset>
+
+          <div class="filters_actions">
+            <button class="filter-btn filter-btn--primary" type="submit">Застосувати</button>
+            <button class="filter-btn" type="reset">Скинути</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="product-form-box" id="addProductSection" aria-label="Додавання нового товару">
+        <h2 class="filters_title">Новий товар</h2>
+        <form class="product-form" id="productForm" name="productForm" novalidate>
+          <div class="form_field">
+            <label class="filters_label" for="productTitle">Назва *</label>
+            <input class="filters_input" id="productTitle" name="title" type="text" required minlength="2" placeholder="Наприклад, Ігрова миша">
+            <p class="form_error" id="titleError" role="alert"></p>
+          </div>
+
+          <div class="form_field">
+            <label class="filters_label" for="productCategory">Категорія *</label>
+            <select class="filters_select" id="productCategory" name="category" required>
+              <option value="">Оберіть категорію</option>
+              <option value="audio">Аудіотехніка</option>
+              <option value="monitors">Монітори</option>
+              <option value="peripherals">Периферія</option>
+              <option value="accessories">Аксесуари</option>
+            </select>
+            <p class="form_error" id="categoryError" role="alert"></p>
+          </div>
+
+          <div class="form_field">
+            <label class="filters_label" for="productPrice">Ціна, грн *</label>
+            <input class="filters_input" id="productPrice" name="price" type="number" step="0.01" min="1" required placeholder="1290">
+            <p class="form_error" id="priceError" role="alert"></p>
+          </div>
+
+          <div class="form_field">
+            <label class="filters_label" for="productQty">Кількість, шт *</label>
+            <input class="filters_input" id="productQty" name="qty" type="number" step="1" min="1" required placeholder="5">
+            <p class="form_error" id="qtyError" role="alert"></p>
+          </div>
+
+          <div class="form_field">
+            <label class="filters_label" for="productDesc">Опис</label>
+            <input class="filters_input" id="productDesc" name="desc" type="text" placeholder="Короткий опис товару">
+            <p class="form_error" id="descError" role="alert"></p>
+          </div>
+
+          <label class="filters_option">
+            <input class="filters_checkbox" id="productDiscount" name="discount" type="checkbox">
+            <span class="filters_text">Зі знижкою</span>
+          </label>
+
+          <button class="filter-btn filter-btn--primary" type="submit">Додати до каталогу</button>
+        </form>
+      </section>
+    </aside>
+
+    <main class="page_main" id="catalog">
+      <section class="catalog">
+        <div class="catalog_header">
+          <h1 class="catalog_title">Каталог товарів</h1>
+          <div class="catalog_summary">
+            <p class="catalog_count" id="catalogCount">Показано: 0</p>
+            <p class="catalog_total" id="catalogTotal">Загальна вартість: 0 грн</p>
+          </div>
+        </div>
+
+        <div class="catalog_grid" id="catalogGrid"></div>
+      </section>
+    </main>
+
+    <footer class="page_footer">
+      <div class="footer">
+        <p class="footer_copy">TechShop — каталог товарів інтернет-магазину</p>
+        <p class="footer_note">Лабораторна робота №3 (Варіант 2)</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

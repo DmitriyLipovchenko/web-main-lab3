@@ -1,0 +1,139 @@
+.filters {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.filters_title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--fs-h2);
+}
+
+.filters_form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.filters_group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.filters_label {
+  margin-bottom: var(--space-xs);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.filters_option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.filters_checkbox,
+.filters_radio {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--bg-accent);
+}
+
+.filters_actions {
+  display: flex;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+
+.filter-btn {
+  flex: 1 1 0;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--transition-fast) ease, opacity var(--transition-fast) ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  transform: translateY(-0.125rem);
+  opacity: 0.9;
+}
+
+.filter-btn--primary {
+  background-color: var(--bg-accent);
+  border-color: var(--bg-accent);
+  color: var(--text-on-accent);
+}
+
+.product-form-box {
+  margin-top: var(--space-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filters_input,
+.filters_select,
+.edit_input {
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+.filters_input[aria-invalid="true"],
+.filters_select[aria-invalid="true"],
+.edit_input[aria-invalid="true"] {
+  border-color: #d92d20;
+}
+
+.form_error {
+  margin: 0;
+  min-height: 1rem;
+  font-size: var(--fs-sm);
+  color: #d92d20;
+}
+
+@media (min-width: 768px) {
+  .page_sidebar {
+    position: static;
+  }
+
+  .filters {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-btn {
+    transition: none;
+  }
+}
