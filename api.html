@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechShop — Довідник користувачів (REST API)</title>
+  <link rel="stylesheet" href="css/api.css" />
+</head>
+<body>
+  <header class="api-header">
+    <div>
+      <h1>Довідник користувачів</h1>
+      <p class="api-subtitle">Дані з JSONPlaceholder REST API</p>
+    </div>
+    <nav class="api-nav">
+      <a href="index.html">Головна (ЛР3)</a>
+    </nav>
+  </header>
+
+  <main class="api-main">
+    <section class="api-controls" aria-label="Пошук і фільтри">
+      <div class="api-field">
+        <label for="search-input">Пошук (ім'я, email, нік)</label>
+        <input id="search-input" type="search" placeholder="Почніть вводити..." autocomplete="off" />
+      </div>
+
+      <div class="api-field">
+        <label for="city-select">Місто</label>
+        <select id="city-select">
+          <option value="">Усі міста</option>
+        </select>
+      </div>
+
+      <div class="api-field">
+        <label for="company-select">Компанія</label>
+        <select id="company-select">
+          <option value="">Усі компанії</option>
+        </select>
+      </div>
+
+      <div class="api-field api-field--actions">
+        <button id="refresh-btn" type="button">Оновити дані</button>
+      </div>
+    </section>
+
+    <section class="api-status-bar" aria-live="polite">
+      <div id="state-loading" class="api-state" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Завантаження даних...</span>
+      </div>
+
+      <div id="state-error" class="api-state api-state--error" hidden>
+        <p id="error-message"></p>
+        <button id="retry-btn" type="button">Повторити</button>
+      </div>
+
+      <div id="state-empty" class="api-state" hidden>
+        <p>За заданими умовами нічого не знайдено.</p>
+      </div>
+    </section>
+
+    <div class="api-layout">
+      <section class="api-users" aria-label="Список користувачів">
+        <ul id="users-list" class="users-grid"></ul>
+        <div class="api-pagination">
+          <button id="load-more-btn" type="button" hidden>Показати ще</button>
+        </div>
+      </section>
+
+      <aside id="user-details" class="api-details" aria-label="Деталі користувача">
+        <p class="api-hint">Оберіть користувача зі списку, щоб паралельно завантажити його публікації та альбоми.</p>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
