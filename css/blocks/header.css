@@ -114,3 +114,14 @@
     transition: none;
   }
 }
+
+.header_logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.header_logo_img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
